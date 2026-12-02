@@ -1,7 +1,7 @@
 header {
   background-color: var(--color-background-primary);
   color: var(--color-text-secondary);
-  padding: var(--spacing-2xl);
+  padding: var(--spacing-2xl) var(--spacing-3xl);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -25,7 +25,20 @@ h1 {
   text-decoration: none;
 }
 
-.nav-link:hover {
+.header__cart {
+  background-color: var(--color-button);
+  height: 53px;
+  width: 53px;
+  padding: var(--spacing-2xs);
+  border-radius: var(--radius-2xs);
+}
+
+.header__cart__icon {
+  max-height: 45px;
+}
+
+.nav-link:hover,
+.header__cart:hover {
   background-color: var(--color-button-pressed);
   transform: scale(1.08);
   transition-duration: 0.3s;
