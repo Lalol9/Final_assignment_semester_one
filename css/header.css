@@ -25,21 +25,43 @@ h1 {
   text-decoration: none;
 }
 
-.header__cart {
+.header__cart-container {
   background-color: var(--color-button);
   height: 53px;
   width: 53px;
-  padding: var(--spacing-2xs);
+  text-decoration: none;
   border-radius: var(--radius-2xs);
 }
 
+.header__cart {
+  height: 100%;
+  width: 100%;
+}
+
 .header__cart__icon {
-  max-height: 45px;
+  padding: var(--spacing-2xs);
+  max-height: 53px;
 }
 
 .nav-link:hover,
-.header__cart:hover {
+.header__cart-container:hover {
   background-color: var(--color-button-pressed);
   transform: scale(1.08);
   transition-duration: 0.3s;
+}
+
+.header__cart__hover-description {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-2xs);
+  border-bottom-left-radius: var(--spacing-2xs);
+  border-bottom-right-radius: var(--spacing-2xs);
+  overflow: hidden;
+  max-height: 0px;
+  text-align: center;
+}
+
+.header__cart-container:hover .header__cart__hover-description {
+  max-height: none;
+  transition-duration: 0.2s;
 }
