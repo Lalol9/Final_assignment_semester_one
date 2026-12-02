@@ -1,0 +1,13 @@
+footer {
+  background-color: var(--color-background-quaternary);
+  width: 100%;
+  padding: var(--spacing-lg);
+}
+.footer__heading {
+  text-align: center;
+}
+
+.footer__text {
+  text-align: center;
+  padding: var(--spacing-lg);
+}

@@ -1,0 +1,32 @@
+header {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-2xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+
+.header__navbar {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.nav-link {
+  background-color: var(--color-button);
+  color: var(--color-text-primary);
+  padding: var(--spacing-2xs);
+  border-radius: var(--radius-2xs);
+  font-size: var(--font-size-lg);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background-color: var(--color-button-pressed);
+  transform: scale(1.08);
+  transition-duration: 0.3s;
+}

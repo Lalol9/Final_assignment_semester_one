@@ -1,0 +1,13 @@
+@font-face {
+  font-family: DM_Sans;
+  src: url(../assets/fonts/DMSans-VariableFont_opsz\,wght.ttf);
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: DM_Sans, verdana, sans-serif;
+}

@@ -1,0 +1,45 @@
+:root {
+  /* -------------------- Colors */
+  --color-background-primary: #006e90;
+  --color-background-secondary: #f18f01;
+  --color-background-tertiary: #adcad6;
+  --color-background-quaternary: #41bbd9;
+
+  --color-button: #63d471;
+  --color-button-pressed: #79fc88;
+
+  --color-text-primary: black;
+  --color-text-secondary: azure;
+
+  /* -------------------- Spacing */
+  --spacing-2xs: 0.25rem;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.25rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 1.75rem;
+  --spacing-3xl: 2rem;
+
+  /* ------------------- Font size */
+  --font-size-2xs: 0.25rem;
+  --font-size-xs: 0.5rem;
+  --font-size-sm: 0.75rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+
+  /* -------------------- Radius */
+  --radius-2xs: 0.25rem;
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
+}
