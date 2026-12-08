@@ -12,20 +12,38 @@ body {
 main {
   padding: var(--spacing-3xl);
   flex-grow: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.main__content {
+.card {
   background-color: var(--color-background-quaternary);
   padding: var(--spacing-md);
   border-radius: var(--radius-sm);
 }
 
-.main__content__heading {
+.main-content__heading {
   text-align: center;
   font-size: var(--font-size-2xl);
 }
 
-.main__content__paragraph {
+.main-content__paragraph {
   text-align: center;
   font-size: var(--font-size-lg);
+}
+
+.button {
+  background-color: var(--color-button);
+  color: var(--color-text-primary);
+  padding: var(--spacing-2xs);
+  border: 1px solid black;
+  border-radius: var(--radius-2xs);
+  font-size: var(--font-size-lg);
+  text-decoration: none;
+}
+
+.button:hover {
+  background-color: var(--color-button-pressed);
 }

@@ -56,9 +56,9 @@ h1 {
   padding: var(--spacing-2xs);
   border-bottom-left-radius: var(--spacing-2xs);
   border-bottom-right-radius: var(--spacing-2xs);
+  text-align: center;
   overflow: hidden;
   max-height: 0px;
-  text-align: center;
 }
 
 .header__cart-container:hover .header__cart__hover-description {

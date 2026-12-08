@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/contact.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- --------------------------------------Header -->
+    <header>
+      <h1>Really cool header!!!</h1>
+      <nav class="header__navbar">
+        <a class="header__navbar__home nav-link" href="index.html">Home</a>
+        <a class="header__navbar nav-link" href="store.html">Store</a>
+        <a class="header__navbar nav-link" href="faq.html">FAQ</a>
+        <a class="header__navbar nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="header__cart-container">
+        <a href="cart.html" class="header__cart">
+          <img
+            class="header__cart__icon"
+            src="./assets/icons/shopping_cart_240dp.svg"
+            alt="Icon of shopping cart"
+          />
+        </a>
+        <p class="header__cart__hover-description">Click to view cart.</p>
+      </div>
+    </header>
+    <!-- ---------------------------------------Main -->
+    <main>
+      <form class="contact-form card">
+        <h2 class="contact-form__title">Contact Form</h2>
+        <p class="contact-form__description">
+          Please fill out this form and we will get back to you within a few
+          business days.
+        </p>
+        <!-- first name -->
+        <label class="contact-form__label" for="first-name">First name:</label>
+        <input
+          class="contact-form__input first-name-input"
+          id="first-name"
+          type="text"
+          placeholder="John"
+          required
+        />
+        <!-- last name -->
+        <label class="contact-form__label" for="last-name">Last name:</label>
+        <input
+          class="contact-form__input last-name-input"
+          id="last-name"
+          type="text"
+          placeholder="Smith"
+          required
+        />
+        <!-- email -->
+        <label class="contact-form__label" for="email">Email:</label>
+        <input
+          class="contact-form__input email-input"
+          id="email"
+          type="email"
+          placeholder="John.smith@outlook.com"
+          required
+        />
+        <!-- message -->
+        <label class="contact-form__label" for="message">Message:</label>
+        <textarea
+          class="contact-form__message"
+          name="message"
+          id="message"
+          placeholder="Type your message here!"
+          required
+        ></textarea>
+        <!-- button -->
+        <button type="submit" class="contact-form__submit button">
+          Submit
+        </button>
+      </form>
+    </main>
+    <!-- ---------------------------------------Footer -->
+    <footer>
+      <h3 class="footer__heading">This is a student project!</h3>
+      <p class="footer__text">
+        Descriptive description of student content stuff and bla bla bla this is
+        a placeholder.
+      </p>
+    </footer>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
