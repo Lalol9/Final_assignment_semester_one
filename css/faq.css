@@ -1,0 +1,9 @@
+.main-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.main-card__heading {
+  padding: 0 var(--spacing-sm);
+}

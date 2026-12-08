@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="./css/variables.css" />
     <link rel="stylesheet" href="./css/header.css" />
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/faq.css" />
+    <link rel="stylesheet" href="./css/accordion.css" />
     <link rel="stylesheet" href="./css/footer.css" />
     <title>Document</title>
   </head>
@@ -34,18 +36,34 @@
     <!-- ---------------------------------------Main -->
     <main>
       <div class="main-content main-card">
-        <h2 class="main-content__heading">
-          Second less cool, but still really cool header!!!
-        </h2>
-        <p class="main-content__paragraph">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor
-          corporis voluptatibus aut accusamus totam minus culpa nobis, aliquid,
-          repudiandae ut nesciunt vero facilis a! Aspernatur, voluptate, ex,
-          enim cum unde odit facere quos nesciunt fugit corrupti minus autem
-          praesentium exercitationem? Rem nostrum recusandae odit fuga facere
-          cum omnis soluta repudiandae.
-        </p>
-      </div>
+        <h2 class="main-card__heading">Frequently Asked Questions</h2>
+        <div class="main-content__accordion accordion accordion-active">
+            <div class="accordion__head">
+                <p class="accordion__title">Huh?!</p>
+                <img class="accordion__arrow" src="./assets/icons/arrow_drop_down.svg" alt="Arrow for accordion head">
+            </div>
+            <div class="accordion__content">
+                <p class="accordion__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia, at eum similique commodi voluptates fugiat iusto aliquam eos laboriosam quia corporis distinctio quasi explicabo inventore, necessitatibus error natus, nesciunt placeat.</p>
+            </div>
+        </div>
+        <div class="main-content__accordion accordion">
+            <div class="accordion__head">
+                <p class="accordion__title">Wha?!</p>
+                <img class="accordion__arrow" src="./assets/icons/arrow_drop_down.svg" alt="Arrow for accordion head">
+            </div>
+            <div class="accordion__content">
+                <p class="accordion__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia, at eum similique commodi voluptates fugiat iusto aliquam eos laboriosam quia corporis distinctio quasi explicabo inventore, necessitatibus error natus, nesciunt placeat.</p>
+            </div>
+        </div>
+        <div class="main-content__accordion accordion">
+            <div class="accordion__head">
+                <p class="accordion__title">Buh?!</p>
+                <img class="accordion__arrow" src="./assets/icons/arrow_drop_down.svg" alt="Arrow for accordion head">
+            </div>
+            <div class="accordion__content">
+                <p class="accordion__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia, at eum similique commodi voluptates fugiat iusto aliquam eos laboriosam quia corporis distinctio quasi explicabo inventore, necessitatibus error natus, nesciunt placeat.</p>
+            </div>
+        </div>
     </main>
     <!-- ---------------------------------------Footer -->
     <footer>
