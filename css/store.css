@@ -1,0 +1,13 @@
+main {
+  height: 100%;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.main-content {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill(minmax(200px, 250px)));
+}

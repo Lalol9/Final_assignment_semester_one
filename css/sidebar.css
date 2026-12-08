@@ -1,0 +1,53 @@
+.sidebar {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  min-width: 200px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.sidebar__heading {
+  font-size: var(--font-size-lg);
+  text-align: center;
+}
+
+.sidebar__field {
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.sidebar__search,
+.sidebar__filter,
+.sidebar__sort {
+  border: 2px solid var(--color-background-secondary);
+  border-radius: var(--radius-xs);
+}
+
+.search__input {
+  max-width: 70%;
+  display: inline;
+  padding: var(--spacing-2xs);
+}
+
+.search__button {
+  max-width: 30%;
+  display: inline;
+  padding: var(--spacing-2xs);
+}
+
+.search__button:hover {
+  cursor: pointer;
+}
+
+.sort__select {
+  width: 100%;
+  max-width: 100%;
+  padding: var(--spacing-2xs);
+}
+
+.sort__select:hover {
+  cursor: pointer;
+}

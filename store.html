@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/store.css" />
+    <link rel="stylesheet" href="./css/sidebar.css" />
+    <link rel="stylesheet" href="./css/card.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- --------------------------------------Header -->
+    <header>
+      <h1>Really cool header!!!</h1>
+      <nav class="header__navbar">
+        <a class="header__navbar__home nav-link" href="index.html">Home</a>
+        <a class="header__navbar nav-link" href="store.html">Store</a>
+        <a class="header__navbar nav-link" href="faq.html">FAQ</a>
+        <a class="header__navbar nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="header__cart-container">
+        <a href="cart.html" class="header__cart">
+          <img
+            class="header__cart__icon"
+            src="./assets/icons/shopping_cart_240dp.svg"
+            alt="Icon of shopping cart"
+          />
+        </a>
+        <p class="header__cart__hover-description">Click to view cart.</p>
+      </div>
+    </header>
+    <!-- ---------------------------------------Main -->
+    <main>
+      <!-- sidebar -->
+      <aside class="sidebar">
+        <p class="sidebar__heading">This is a sidebar</p>
+        <!-- search -->
+        <fieldset class="sidebar__search sidebar__field">
+          <legend>Search</legend>
+          <input
+            class="search__input"
+            type="text"
+            placeholder="Enter search term"
+          />
+          <button class="search__button">Search</button>
+        </fieldset>
+        <!-- filter -->
+        <fieldset class="sidebar__filter sidebar__field">
+          <legend>Filter</legend>
+          <p>Placeholder I dunno what to put here yet xp</p>
+          <!-- Add a slider so you can filter by a max and min price?
+                Could also filter by type if that is applicable to whatever you choose to sell :P -->
+        </fieldset>
+        <!-- sort -->
+        <fieldset class="sidebar__sort sidebar__field">
+          <legend>Sort</legend>
+          <select class="sort__select" name="sort__select" id="sort__select">
+            <option selected disabled value="null">Pick an option</option>
+            <option value="price-ascending">Price: Low to high</option>
+            <option value="price-descending">Price: High to low</option>
+          </select>
+        </fieldset>
+      </aside>
+      <!-- ----------------------------------- Main content -->
+      <div class="main-content">
+        <div class="main-content__card card">
+          <img class="card__image" src="#" alt="" />
+          <div class="card__content">
+            <h3 class="card__title">This is a title</h3>
+            <p class="card__description">
+              This is a description! Lorem ipsum dolor sit amet consectetur
+              adipisicing elit. Cumque saepe modi unde laborum recusandae, qui
+              sed ex esse quisquam officiis!
+            </p>
+            <div class="card__price-and-button-container">
+              <p class="card__price">5$</p>
+              <button class="card__button button">Buy!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- ---------------------------------------Footer -->
+    <footer>
+      <h3 class="footer__heading">This is a student project!</h3>
+      <p class="footer__text">
+        Descriptive description of student content stuff and bla bla bla this is
+        a placeholder.
+      </p>
+    </footer>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
