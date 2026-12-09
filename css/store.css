@@ -8,6 +8,9 @@ main {
 .main__card-grid {
   height: 100%;
   width: 100%;
+
   display: grid;
-  grid-template-columns: repeat(auto-fill(minmax(200px, 250px)));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 300px));
+  grid-template-rows: repeat(auto-fit, minmax(200px, auto));
+  gap: var(--spacing-md);
 }
