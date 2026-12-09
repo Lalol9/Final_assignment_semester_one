@@ -38,7 +38,7 @@
     <main>
       <!-- sidebar -->
       <aside class="sidebar">
-        <p class="sidebar__heading">This is a sidebar</p>
+        <!-- <p class="sidebar__heading">This is a sidebar</p> -->
         <!-- search -->
         <fieldset class="sidebar__search sidebar__field">
           <legend>Search</legend>
@@ -52,14 +52,27 @@
         <!-- filter -->
         <fieldset class="sidebar__filter sidebar__field">
           <legend>Filter</legend>
-          <p>Placeholder I dunno what to put here yet xp</p>
+          <select
+            class="sidebar__filter-select sidebar-select"
+            name="sidebar__filter-select"
+            id=""
+          >
+            <option selected disabled value="null">Pick an option</option>
+            <option value="one">Option One</option>
+            <option value="two">Option Two</option>
+          </select>
+          <!-- <p>Placeholder I dunno what to put here yet xp</p> -->
           <!-- Add a slider so you can filter by a max and min price?
                 Could also filter by type if that is applicable to whatever you choose to sell :P -->
         </fieldset>
         <!-- sort -->
         <fieldset class="sidebar__sort sidebar__field">
           <legend>Sort</legend>
-          <select class="sort__select" name="sort__select" id="sort__select">
+          <select
+            class="sort__select sidebar-select"
+            name="sort__select"
+            id="sort__select"
+          >
             <option selected disabled value="null">Pick an option</option>
             <option value="price-ascending">Price: Low to high</option>
             <option value="price-descending">Price: High to low</option>

@@ -17,7 +17,7 @@
 }
 
 .card__content {
-  padding: var(--spacing-md) 0;
+  padding-top: var(--spacing-sm);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);

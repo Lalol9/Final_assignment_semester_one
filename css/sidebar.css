@@ -1,6 +1,7 @@
 .sidebar {
   background-color: var(--color-background-primary);
   color: var(--color-text-secondary);
+  width: 300px;
   min-width: 200px;
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
@@ -11,6 +12,7 @@
 }
 
 .sidebar__heading {
+  /* Maybe remove this class/element ------------------------------- */
   font-size: var(--font-size-lg);
   text-align: center;
 }
@@ -26,14 +28,20 @@
   border-radius: var(--radius-xs);
 }
 
+.sidebar__search {
+  display: flex;
+}
+
 .search__input {
-  max-width: 70%;
+  width: 40px;
   display: inline;
   padding: var(--spacing-2xs);
+
+  flex-grow: 1;
 }
 
 .search__button {
-  max-width: 30%;
+  max-width: 55px;
   display: inline;
   padding: var(--spacing-2xs);
 }
@@ -42,12 +50,12 @@
   cursor: pointer;
 }
 
-.sort__select {
+.sidebar-select {
   width: 100%;
   max-width: 100%;
   padding: var(--spacing-2xs);
 }
 
-.sort__select:hover {
+.sidebar-select:hover {
   cursor: pointer;
 }
