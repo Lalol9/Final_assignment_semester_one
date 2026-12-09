@@ -5,7 +5,7 @@ main {
   gap: var(--spacing-md);
 }
 
-.main-content {
+.main__card-grid {
   height: 100%;
   width: 100%;
   display: grid;
