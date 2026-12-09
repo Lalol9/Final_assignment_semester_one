@@ -3,6 +3,18 @@
   max-width: 80vw;
   display: flex;
   flex-direction: column;
+
+  border: 3px solid var(--color-background-primary);
+  border-radius: var(--radius-md);
+}
+
+.accordion:hover {
+  cursor: pointer;
+  border: 3px solid var(--color-background-secondary);
+}
+
+.accordion:hover .accordion__head {
+  background-color: var(--color-background-secondary);
 }
 
 .accordion__head {
@@ -15,12 +27,6 @@
   align-items: center;
 }
 
-.accordion__head:hover {
-  background-color: var(--color-background-secondary);
-  cursor: pointer;
-  transition-duration: 0.2s;
-}
-
 .accordion__title {
   color: var(--color-text-secondary);
   font-size: var(--font-size-lg);
@@ -28,24 +34,24 @@
 }
 
 .accordion__arrow {
+  transition-duration: 0.2s;
 }
 
 .accordion__content {
   background-color: var(--color-background-quaternary);
   color: var(--color-text-primary);
-  border: 3px solid var(--color-background-primary);
-  border-bottom-left-radius: var(--radius-xs);
-  border-bottom-right-radius: var(--radius-xs);
-  padding: var(--spacing-md);
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
 
-  /* ------------------------------------------- TODO Hide the accordion content with height instead of display so it grows when clicked */
-  display: none;
+  height: 0px;
+  overflow: hidden;
 }
 
 /* --------------------- Accordion active */
 
 .accordion-active .accordion__content {
-  display: inline;
+  padding: var(--spacing-md);
+  height: auto;
 }
 
 .accordion-active .accordion__head {
@@ -54,6 +60,6 @@
 }
 
 .accordion-active .accordion__arrow {
-  transform: rotate(180);
+  transform: rotate(180deg);
   transition-duration: 0.2s;
 }
