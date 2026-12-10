@@ -1,5 +1,7 @@
 // Variables
 
+const shoppingCart = [];
+
 // Linking page elements
 
 const accordions = document.querySelectorAll(".main-content__accordion");
@@ -20,7 +22,6 @@ if (storeItems) {
   storeItemGrid.innerHTML = "";
   // Rendering cards
   storeItems.forEach((item) => {
-    console.log(item);
     // creating elements
     const itemCard = document.createElement("div");
     const itemImage = document.createElement("img");
@@ -57,8 +58,29 @@ if (storeItems) {
       itemPriceAndButtonContainer,
     );
     itemPriceAndButtonContainer.append(itemPrice, itemButton);
+
+    // Adding items to cart
+    const itemID = item.id;
+    itemButton.addEventListener("click", () => {
+      // Finding the item in the storeItems array
+      const currentObject = storeItems.find((object) => object.id === itemID);
+      // Checking if the current object is already in the cart
+      let inCart = shoppingCart.includes(currentObject);
+      // Adding currentObject to cart if it isn't already in the shopping cart
+      if (inCart === false) {
+        shoppingCart.push(currentObject);
+        console.log(shoppingCart);
+      } else {
+        console.log("Item already in cart");
+        console.log(shoppingCart);
+      }
+    });
   });
 }
 
 // TODO
+
 // Rename card__content class to card__text or card__text_content
+
+// There should be a way to add several instances of the same object in the shopping cart array.
+// Think about how to achieve this!!
