@@ -6,6 +6,7 @@ const shoppingCart = [];
 
 const accordions = document.querySelectorAll(".main-content__accordion");
 const storeItemGrid = document.querySelector(".main__card-grid");
+const cartItemCounter = document.querySelector(".header__cart__item_counter");
 
 // Opening and closing accordion elements
 
@@ -15,10 +16,16 @@ accordions.forEach((accordion) => {
   });
 });
 
+// Setting the number displayed on the cart button
+
+const renderCartItemCounter = () => {
+  cartItemCounter.textContent = shoppingCart.length;
+};
+
 // Rendering item cards on the store page
 
 if (storeItems) {
-  // Hide everything currently displayed before rendering cards again
+  // Removing cards currently displayed before rendering new cards
   storeItemGrid.innerHTML = "";
   // Rendering cards
   storeItems.forEach((item) => {
@@ -74,6 +81,9 @@ if (storeItems) {
         console.log("Item already in cart");
         console.log(shoppingCart);
       }
+      // render new number to display on the header cart button
+      renderCartItemCounter();
+      console.log(shoppingCart.length);
     });
   });
 }

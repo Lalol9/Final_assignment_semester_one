@@ -31,16 +31,32 @@ h1 {
   width: 53px;
   text-decoration: none;
   border-radius: var(--radius-2xs);
+
+  position: relative;
 }
 
 .header__cart {
-  height: 100%;
-  width: 100%;
+  display: block;
+  height: 53px;
+  width: 53px;
 }
 
 .header__cart__icon {
   padding: var(--spacing-2xs);
   max-height: 53px;
+}
+
+.header__cart__item_counter {
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-xs);
+  padding: 0 var(--spacing-2xs);
+  width: fit-content;
+  text-align: center;
+
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
 }
 
 .nav-link:hover,
@@ -53,15 +69,16 @@ h1 {
 .header__cart__hover-description {
   background-color: var(--color-background-primary);
   color: var(--color-text-secondary);
-  padding: var(--spacing-2xs);
   border-bottom-left-radius: var(--spacing-2xs);
   border-bottom-right-radius: var(--spacing-2xs);
   text-align: center;
+
   overflow: hidden;
-  max-height: 0px;
+  height: 0px;
 }
 
 .header__cart-container:hover .header__cart__hover-description {
-  max-height: none;
+  padding: var(--spacing-2xs);
+  height: fit-content;
   transition-duration: 0.2s;
 }
