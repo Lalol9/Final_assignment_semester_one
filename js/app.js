@@ -16,11 +16,24 @@ accordions.forEach((accordion) => {
   });
 });
 
+// Loading shoppingCart array from local storage if it exists
+
+if (localStorage.getItem("shoppingCart")) {
+  const localCart = JSON.parse(localStorage.getItem("shoppingCart"));
+  localCart.forEach((object) => {
+    shoppingCart.push(object);
+  });
+}
+
 // Setting the number displayed on the cart button
 
 const renderCartItemCounter = () => {
   cartItemCounter.textContent = shoppingCart.length;
 };
+
+if (shoppingCart.length > 0) {
+  renderCartItemCounter();
+}
 
 // Rendering item cards on the store page
 
@@ -83,7 +96,8 @@ if (storeItems) {
       }
       // render new number to display on the header cart button
       renderCartItemCounter();
-      console.log(shoppingCart.length);
+      // Save shoppingCart array locally
+      localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
     });
   });
 }
