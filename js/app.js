@@ -1,12 +1,14 @@
 // Variables
 
 const shoppingCart = [];
+let itemsToRender;
 
 // Linking page elements
 
 const accordions = document.querySelectorAll(".main-content__accordion");
 const storeItemGrid = document.querySelector(".main__card-grid");
 const cartItemCounter = document.querySelector(".header__cart__item_counter");
+const checkoutItemList = document.querySelector(".main__checkout_list");
 
 // Opening and closing accordion elements
 
@@ -35,13 +37,15 @@ if (shoppingCart.length > 0) {
   renderCartItemCounter();
 }
 
-// Rendering item cards on the store page
+// Function for rendering item cards on the store page and checkout page
 
-if (storeItems) {
+const renderCards = () => {
   // Removing cards currently displayed before rendering new cards
-  storeItemGrid.innerHTML = "";
+  if (storeItemGrid) {
+    storeItemGrid.innerHTML = "";
+  }
   // Rendering cards
-  storeItems.forEach((item) => {
+  itemsToRender.forEach((item) => {
     // creating elements
     const itemCard = document.createElement("div");
     const itemImage = document.createElement("img");
@@ -70,14 +74,19 @@ if (storeItems) {
     itemButton.classList.add("card__button");
     itemButton.classList.add("button");
     // Appending elements
-    storeItemGrid.append(itemCard);
-    itemCard.append(itemImage, itemContentContainer);
-    itemContentContainer.append(
-      itemTitle,
-      itemDescription,
-      itemPriceAndButtonContainer,
-    );
-    itemPriceAndButtonContainer.append(itemPrice, itemButton);
+    if (storeItemGrid) {
+      storeItemGrid.append(itemCard);
+      itemCard.append(itemImage, itemContentContainer);
+      itemContentContainer.append(
+        itemTitle,
+        itemDescription,
+        itemPriceAndButtonContainer,
+      );
+      itemPriceAndButtonContainer.append(itemPrice, itemButton);
+    } else {
+      checkoutItemList.append(itemCard);
+      itemCard.append(itemImage, itemTitle, itemPrice);
+    }
 
     // Adding items to cart
     const itemID = item.id;
@@ -100,6 +109,18 @@ if (storeItems) {
       localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
     });
   });
+};
+
+// Check if we are on the store page or the checkout page and render the corresponding array
+
+if (storeItemGrid) {
+  console.log("rendering store items");
+  itemsToRender = storeItems;
+  renderCards();
+} else {
+  itemsToRender = shoppingCart;
+  console.log("rendering shopping cart");
+  renderCards();
 }
 
 // TODO
