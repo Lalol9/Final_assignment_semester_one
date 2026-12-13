@@ -33,3 +33,38 @@ main {
   max-height: 40px;
   max-width: auto;
 }
+
+.card__remove-item-button {
+  background-color: var(--color-button-red);
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card__remove-item-button:hover {
+  background-color: var(--color-button-red-pressed);
+}
+
+.card__remove-item-icon {
+  max-height: 30px;
+  max-width: 30px;
+}
+
+.card__remove-item-message {
+  background-color: var(--color-button-red-pressed);
+  height: 40px;
+  width: 180px;
+  border: 1px solid black;
+  border-left: none;
+  border-top-right-radius: var(--radius-2xs);
+  border-bottom-right-radius: var(--radius-2xs);
+  position: absolute;
+  left: 30px;
+  display: none;
+}
+
+.card__remove-item-button:hover .card__remove-item-message {
+  display: inline;
+}

@@ -119,20 +119,26 @@ const renderCards = () => {
       const itemTitle = document.createElement("h3");
       const itemPrice = document.createElement("p");
       const itemButton = document.createElement("button");
+      const itemButtonIcon = document.createElement("img");
+      const itemButtonMessage = document.createElement("p");
       // Adding content
       itemImage.setAttribute("src", item.imageLocation);
       itemTitle.textContent = item.name;
       itemPrice.textContent = `${item.price}$`;
-      itemButton.textContent = "Remove from cart";
+      itemButtonIcon.setAttribute("src", "./assets/icons/delete_240dp.svg");
+      itemButtonMessage.textContent = "Remove from cart";
       // Adding classes
       itemCard.classList.add("card");
       itemImage.classList.add("card__image");
       itemTitle.classList.add("card__title");
       itemPrice.classList.add("card__price");
-      itemButton.classList.add("card__remove_item_button", "button");
+      itemButton.classList.add("button", "card__remove-item-button");
+      itemButtonIcon.classList.add("card__remove-item-icon");
+      itemButtonMessage.classList.add("card__remove-item-message");
       // Appending elements
       checkoutItemList.append(itemCard);
       itemCard.append(itemImage, itemTitle, itemPrice, itemButton);
+      itemButton.append(itemButtonIcon, itemButtonMessage);
 
       // Removing items from cart
       const itemID = item.id;
