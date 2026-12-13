@@ -15,12 +15,12 @@ h1 {
   font-size: var(--font-size-4xl);
 }
 
-.header__navbar {
+.nav {
   display: flex;
   gap: var(--spacing-md);
 }
 
-.nav-link {
+.nav__link {
   background-color: var(--color-button);
   color: var(--color-text-primary);
   padding: var(--spacing-2xs);
@@ -29,7 +29,7 @@ h1 {
   text-decoration: none;
 }
 
-.header__cart-container {
+.cart {
   background-color: var(--color-button);
   height: 53px;
   width: 53px;
@@ -39,18 +39,18 @@ h1 {
   position: relative;
 }
 
-.header__cart {
+.cart__link {
   display: block;
   height: 53px;
   width: 53px;
 }
 
-.header__cart__icon {
+.cart__icon {
   padding: var(--spacing-2xs);
   max-height: 53px;
 }
 
-.header__cart__item_counter {
+.cart__item-counter {
   background-color: var(--color-background-secondary);
   color: var(--color-text-secondary);
   border-radius: var(--radius-xs);
@@ -63,14 +63,14 @@ h1 {
   right: -10px;
 }
 
-.nav-link:hover,
-.header__cart-container:hover {
+.nav__link:hover,
+.cart:hover {
   background-color: var(--color-button-pressed);
   transform: scale(1.08);
   transition-duration: 0.3s;
 }
 
-.header__cart__hover-description {
+.cart__hover-description {
   background-color: var(--color-background-primary);
   color: var(--color-text-secondary);
   border-bottom-left-radius: var(--spacing-2xs);
@@ -81,7 +81,7 @@ h1 {
   height: 0px;
 }
 
-.header__cart-container:hover .header__cart__hover-description {
+.cart:hover .cart__hover-description {
   padding: var(--spacing-2xs);
   height: fit-content;
   transition-duration: 0.2s;

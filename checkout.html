@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/header.css" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/button.css" />
+    <link rel="stylesheet" href="./css/sidebar.css" />
     <link rel="stylesheet" href="./css/checkout.css" />
     <link rel="stylesheet" href="./css/footer.css" />
     <title>Document</title>
@@ -16,33 +17,33 @@
     <!-- --------------------------------------Header -->
     <header>
       <h1>Really cool header!!!</h1>
-      <nav class="header__navbar">
-        <a class="header__navbar__home nav-link" href="index.html">Home</a>
-        <a class="header__navbar nav-link" href="store.html">Store</a>
-        <a class="header__navbar nav-link" href="faq.html">FAQ</a>
-        <a class="header__navbar nav-link" href="contact.html">Contact</a>
+      <nav class="nav">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="store.html">Store</a>
+        <a class="nav__link" href="faq.html">FAQ</a>
+        <a class="nav__link" href="contact.html">Contact</a>
       </nav>
-      <div class="header__cart-container">
-        <a href="./checkout.html" class="header__cart">
+      <div class="cart">
+        <a href="./checkout.html" class="cart__link">
           <img
-            class="header__cart__icon"
+            class="cart__icon"
             src="./assets/icons/shopping_cart_240dp.svg"
             alt="Icon of shopping cart"
           />
         </a>
-        <p class="header__cart__item_counter">0</p>
-        <p class="header__cart__hover-description">Click to view cart.</p>
+        <p class="cart__item-counter">0</p>
+        <p class="cart__hover-description">Click to view cart.</p>
       </div>
     </header>
     <!-- ---------------------------------------Main -->
-    <main>
+    <main class="main-checkout-page checkout-main">
       <!-- ----------------------------------- Main content -->
-      <div class="main__checkout_list"></div>
+      <div class="main-checkout-page__checkout_list"></div>
       <!-- sidebar -->
       <aside class="sidebar">
         <!-- <p class="sidebar__heading">This is a sidebar</p> -->
         <!-- search -->
-        <fieldset class="sidebar__search sidebar__field">
+        <fieldset class="sidebar__field sidebar__search">
           <legend>Search</legend>
           <input
             class="search__input"
@@ -52,10 +53,10 @@
           <button class="search__button">Search</button>
         </fieldset>
         <!-- filter -->
-        <fieldset class="sidebar__filter sidebar__field">
+        <fieldset class="sidebar__field sidebar__filter">
           <legend>Filter</legend>
           <select
-            class="sidebar__filter-select sidebar-select"
+            class="sidebar-select sidebar__filter-select"
             name="sidebar__filter-select"
             id=""
           >
@@ -68,10 +69,10 @@
                   Could also filter by type if that is applicable to whatever you choose to sell :P -->
         </fieldset>
         <!-- sort -->
-        <fieldset class="sidebar__sort sidebar__field">
+        <fieldset class="sidebar__field sidebar__sort">
           <legend>Sort</legend>
           <select
-            class="sort__select sidebar-select"
+            class="sidebar-select sort__select"
             name="sort__select"
             id="sort__select"
           >

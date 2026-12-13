@@ -19,11 +19,6 @@
 
 .sidebar__field {
   padding: var(--spacing-xs) var(--spacing-sm);
-}
-
-.sidebar__search,
-.sidebar__filter,
-.sidebar__sort {
   border: 2px solid var(--color-background-secondary);
   border-radius: var(--radius-xs);
 }
@@ -32,7 +27,7 @@
   display: flex;
 }
 
-.search__input {
+.sidebar__search-input {
   width: 40px;
   display: inline;
   padding: var(--spacing-2xs);
@@ -40,13 +35,13 @@
   flex-grow: 1;
 }
 
-.search__button {
+.sidebar__search-button {
   max-width: 55px;
   display: inline;
   padding: var(--spacing-2xs);
 }
 
-.search__button:hover {
+.sidebar__search-button:hover {
   cursor: pointer;
 }
 

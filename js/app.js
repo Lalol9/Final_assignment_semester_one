@@ -5,10 +5,12 @@ let itemsToRender;
 
 // Linking page elements
 
-const accordions = document.querySelectorAll(".main-content__accordion");
+const accordions = document.querySelectorAll(".accordion");
 const storeItemGrid = document.querySelector(".main__card-grid");
-const cartItemCounter = document.querySelector(".header__cart__item_counter");
-const checkoutItemList = document.querySelector(".main__checkout_list");
+const cartItemCounter = document.querySelector(".cart__item-counter");
+const checkoutItemList = document.querySelector(
+  ".main-checkout-page__checkout_list",
+);
 
 // Opening and closing accordion elements
 
@@ -39,6 +41,7 @@ if (shoppingCart.length > 0) {
 
 // Function for rendering item cards on the store page and checkout page
 const renderCards = () => {
+  // Swapping between rendering the cards in the store card format or the checkout page card format.
   if (storeItemGrid) {
     // Removing cards currently displayed before rendering new cards
     storeItemGrid.innerHTML = "";
@@ -102,6 +105,7 @@ const renderCards = () => {
         localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
       });
     });
+    // Rendering cards on the checkout page if it is the current page.
   } else {
     // Removing cards currently displayed before rendering new cards
     if (checkoutItemList) {
@@ -119,7 +123,7 @@ const renderCards = () => {
       itemImage.setAttribute("src", item.imageLocation);
       itemTitle.textContent = item.name;
       itemPrice.textContent = `${item.price}$`;
-      itemButton.textContent = "Add to cart";
+      itemButton.textContent = "Remove from cart";
       // Adding classes
       itemCard.classList.add("card");
       itemImage.classList.add("card__image");
