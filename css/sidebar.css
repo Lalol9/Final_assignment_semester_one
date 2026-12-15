@@ -5,16 +5,12 @@
   min-width: 200px;
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
+  position: sticky;
+  top: 130px;
 
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-}
-
-.sidebar__heading {
-  /* Maybe remove this class/element ------------------------------- */
-  font-size: var(--font-size-lg);
-  text-align: center;
 }
 
 .sidebar__field {
