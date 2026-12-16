@@ -63,6 +63,7 @@ main {
   position: absolute;
   left: 30px;
   display: none;
+  z-index: 10;
 }
 
 .card__remove-item-button:hover .card__remove-item-message {

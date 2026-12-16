@@ -113,7 +113,7 @@ const renderCards = (itemsToRender) => {
   } else if (checkoutItemList) {
     // Removing cards currently displayed before rendering new cards
     checkoutItemList.innerHTML = "";
-    // Seting what array to render
+    // Setting what array to render
     itemsToRender = shoppingCart;
     // Rendering cards
     itemsToRender.forEach((item) => {
@@ -159,6 +159,13 @@ const renderCards = (itemsToRender) => {
         renderCards();
       });
     });
+    // Display message on checkout page if shoppingCart is empty
+    if (shoppingCart.length <= 0) {
+      const cartEmptyMessage = document.createElement("div");
+      cartEmptyMessage.classList.add("card");
+      cartEmptyMessage.textContent = "No items in cart :(";
+      checkoutItemList.append(cartEmptyMessage);
+    }
   }
 };
 
