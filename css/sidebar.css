@@ -31,16 +31,6 @@
   flex-grow: 1;
 }
 
-.sidebar__search-button {
-  max-width: 55px;
-  display: inline;
-  padding: var(--spacing-2xs);
-}
-
-.sidebar__search-button:hover {
-  cursor: pointer;
-}
-
 .sidebar-select {
   width: 100%;
   max-width: 100%;

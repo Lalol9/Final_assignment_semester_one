@@ -12,6 +12,7 @@ main {
   padding: var(--spacing-lg);
   border-radius: var(--radius-md);
   height: 100%;
+  width: 50%;
   flex-grow: 1;
 
   display: flex;
@@ -25,6 +26,7 @@ main {
   width: 100%;
 
   display: flex;
+  gap: var(--spacing-sm);
   justify-content: space-evenly;
   align-items: center;
 }
@@ -32,6 +34,10 @@ main {
 .card__image {
   max-height: 40px;
   max-width: auto;
+}
+
+.card__title {
+  flex-grow: 1;
 }
 
 .card__remove-item-button {
@@ -68,4 +74,42 @@ main {
 
 .card__remove-item-button:hover .card__remove-item-message {
   display: inline;
+}
+
+.sidebar {
+  width: 50%;
+}
+
+.sidebar__order-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.sidebar__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__input {
+  padding: var(--spacing-2xs);
+}
+.sidebar__input-label {
+  margin-top: var(--spacing-sm);
+}
+
+.sidebar__payment-method {
+  margin-bottom: var(--spacing-sm);
+  padding: var(--spacing-2xs);
+}
+
+.sidebar__terms-checkbox {
+  margin-bottom: var(--spacing-xs);
+}
+
+.sidebar__terms-checkbox:hover {
+  cursor: pointer;
+}
+
+.sidebar__submit-button {
 }

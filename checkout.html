@@ -40,45 +40,123 @@
       <!-- sidebar -->
       <aside class="sidebar">
         <!-- <p class="sidebar__heading">This is a sidebar</p> -->
-        <!-- search -->
-        <fieldset class="sidebar__field sidebar__search">
-          <legend>Search</legend>
-          <input
-            class="search__input"
-            type="text"
-            placeholder="Enter search term"
-          />
-          <button class="search__button">Search</button>
-        </fieldset>
-        <!-- filter -->
-        <fieldset class="sidebar__field sidebar__filter">
-          <legend>Filter</legend>
-          <select
-            class="sidebar-select sidebar__filter-select"
-            name="sidebar__filter-select"
-            id=""
-          >
-            <option selected disabled value="null">Pick an option</option>
-            <option value="one">Option One</option>
-            <option value="two">Option Two</option>
-          </select>
-          <!-- <p>Placeholder I dunno what to put here yet xp</p> -->
-          <!-- Add a slider so you can filter by a max and min price?
-                  Could also filter by type if that is applicable to whatever you choose to sell :P -->
-        </fieldset>
-        <!-- sort -->
-        <fieldset class="sidebar__field sidebar__sort">
-          <legend>Sort</legend>
-          <select
-            class="sidebar-select sort__select"
-            name="sort__select"
-            id="sort__select"
-          >
-            <option selected disabled value="null">Pick an option</option>
-            <option value="price-ascending">Price: Low to high</option>
-            <option value="price-descending">Price: High to low</option>
-          </select>
-        </fieldset>
+        <form class="sidebar__order-form" action="">
+          <!-- Personalia -->
+          <fieldset class="sidebar__field">
+            <legend>Customer Details</legend>
+            <label class="sidebar__input-label" for="first-name"
+              >First Name</label
+            >
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="text"
+              placeholder="John"
+              id="first-name"
+            />
+            <label class="sidebar__input-label" for="last-name"
+              >Last Name</label
+            >
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="text"
+              placeholder="Smith"
+              id="last-name"
+            />
+            <label class="sidebar__input-label" for="phone">Phone</label>
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="tel"
+              placeholder="12345678"
+              id="phone"
+            />
+            <label class="sidebar__input-label" for="email">Email Adress</label>
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="email"
+              placeholder="john@smith.com"
+              id="email"
+            />
+          </fieldset>
+          <!-- Address -->
+          <fieldset class="sidebar__field">
+            <legend>Shipping Details</legend>
+            <label class="sidebar__input-label" for="adress"
+              >Street Adress</label
+            >
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="text"
+              id="adress"
+            />
+            <label class="sidebar__input-label" for="town">Town</label>
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="text"
+              id="town"
+            />
+            <label class="sidebar__input-label" for="post-code"
+              >Postal Code</label
+            >
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="number"
+              id="post-code"
+            />
+            <label class="sidebar__input-label" for="country">Country</label>
+            <input
+              required
+              maxlength="40"
+              class="sidebar__input"
+              type="text"
+              id="country"
+            />
+          </fieldset>
+          <!-- Terms & payment -->
+          <fieldset class="sidebar__field">
+            <legend>Terms and payment</legend>
+            <label class="sidebar__payment-method-label" for="payment-method"
+              >Payment Method</label
+            >
+            <select
+              class="sidebar__payment-method"
+              name="payment-method"
+              required
+              id="payment-method"
+            >
+              <option default disabled value="null">
+                Please select way of payment
+              </option>
+              <option value="null">Credit/Debit Card</option>
+              <option value="null">Apple Pay</option>
+              <option value="null">Paypal</option>
+            </select>
+            <p class="sidebar__terms">
+              I agree to the <a href="#">terms</a> and
+              <a href="#">conditions</a>
+              <input
+                class="sidebar__terms-checkbox"
+                required
+                type="checkbox"
+                id="terms"
+              />
+            </p>
+          </fieldset>
+          <button class="button sidebar__submit-button">Submit Order</button>
+        </form>
       </aside>
       <!-- ----------------------------------- Main content -->
       <div class="main-checkout-page__checkout_list"></div>

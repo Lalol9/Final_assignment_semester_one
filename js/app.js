@@ -12,7 +12,6 @@ const checkoutItemList = document.querySelector(
   ".main-checkout-page__checkout_list",
 );
 const sidebarSearchInput = document.querySelector(".sidebar__search-input");
-const sidebarSearchButton = document.querySelector(".sidebar__search-button");
 const sidebarFilterSelect = document.querySelector(".sidebar__filter-select");
 const sidebarSortSelect = document.querySelector(".sidebar__sort-select");
 const messageBox = document.querySelector(".main__message-box");
@@ -81,6 +80,7 @@ const renderCards = (itemsToRender) => {
       // Adding content
 
       itemImage.setAttribute("src", item.imageLocation);
+      itemImage.setAttribute("alt", "Image of store product");
       itemTitle.textContent = item.name;
       itemDescription.textContent = item.description;
       itemPrice.textContent = `${item.price}$`;
@@ -159,6 +159,7 @@ const renderCards = (itemsToRender) => {
       const itemButtonMessage = document.createElement("p");
       // Adding content
       itemImage.setAttribute("src", item.imageLocation);
+      itemImage.setAttribute("alt", "Image of store product");
       itemTitle.textContent = item.name;
       itemPrice.textContent = `${item.price}$`;
       itemButtonIcon.setAttribute("src", "./assets/icons/delete_240dp.svg");
@@ -271,7 +272,6 @@ if (storeItemGrid || checkoutItemList) {
 
 // Update the page when the sidebar settings change
 if (storeItemGrid) {
-  sidebarSearchButton.addEventListener("click", updateItemCards);
   sidebarSearchInput.addEventListener("keyup", updateItemCards);
   sidebarFilterSelect.addEventListener("change", updateItemCards);
   sidebarSortSelect.addEventListener("change", updateItemCards);
