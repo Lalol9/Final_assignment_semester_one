@@ -1,7 +1,7 @@
 // Variables
 
 const shoppingCart = [];
-let itemsToRender;
+let filteredStoreItems;
 
 // Linking page elements
 
@@ -12,6 +12,7 @@ const checkoutItemList = document.querySelector(
   ".main-checkout-page__checkout_list",
 );
 const sidebarSearchInput = document.querySelector(".sidebar__search-input");
+const sidebarSearchButton = document.querySelector(".sidebar__search-button");
 const sidebarFilterSelect = document.querySelector(".sidebar__filter-select");
 const sidebarSortSelect = document.querySelector(".sidebar__sort-select");
 
@@ -43,7 +44,7 @@ if (shoppingCart.length > 0) {
 }
 
 // Function for rendering item cards on the store page and checkout page
-const renderCards = () => {
+const renderCards = (itemsToRender) => {
   // Swapping between rendering the cards in the store card format or the checkout page card format.
   if (storeItemGrid) {
     // Removing cards currently displayed before rendering new cards
@@ -109,11 +110,11 @@ const renderCards = () => {
       });
     });
     // Rendering cards on the checkout page if it is the current page.
-  } else {
+  } else if (checkoutItemList) {
     // Removing cards currently displayed before rendering new cards
-    if (checkoutItemList) {
-      checkoutItemList.innerHTML = "";
-    }
+    checkoutItemList.innerHTML = "";
+    // Seting what array to render
+    itemsToRender = shoppingCart;
     // Rendering cards
     itemsToRender.forEach((item) => {
       // creating elements
@@ -163,45 +164,75 @@ const renderCards = () => {
 
 // Search, filter, sort
 const filterStoreItems = () => {
-  // Added query selectors for sidebar options.
   // Making a copy of the storeItems array.
-  let filteredStoreItems = [...storeItems];
+  filteredStoreItems = [...storeItems];
   // Search
   // storing the formatted text from the sidebar search in a variable
   let searchTerm = sidebarSearchInput.value.trim();
   searchTerm = searchTerm.toLowerCase();
   // Checking if search input empty
   if (searchTerm !== "") {
+    // Search
     filteredStoreItems = filteredStoreItems.filter(
       (item) =>
-        // console.log("searching for ", searchTerm);
-        // console.log(
-        //   "Does the item name contain the search term? ",
-        //   item.name.toLowerCase().includes(searchTerm),
-        // );
-        // console.log(
-        //   "Does the item description containg the search term?",
-        //   item.description.toLowerCase().includes(searchTerm),
-        // );
+        // Searching for the search term in the title or description of the shop items.
         item.name.toLowerCase().includes(searchTerm) === true ||
         item.description.toLowerCase().includes(searchTerm) === true,
     );
   }
-  console.log("filtered store items: ", filteredStoreItems);
+
+  // Filter
+  if (
+    sidebarFilterSelect.value === "galvanized" ||
+    sidebarFilterSelect.value === "stainless"
+  ) {
+    filteredStoreItems = filteredStoreItems.filter((item) =>
+      item.material.includes(sidebarFilterSelect.value),
+    );
+    console.log("Sorting by material");
+  } else if (
+    sidebarFilterSelect.value === "nut" ||
+    sidebarFilterSelect.value === "bolt"
+  ) {
+    filteredStoreItems = filteredStoreItems.filter((item) =>
+      item.type.includes(sidebarFilterSelect.value),
+    );
+    console.log("filtering based on type");
+  }
+
+  // Sort
+  if (sidebarSortSelect.value !== "null") {
+    console.log("bah");
+    switch (sidebarSortSelect.value) {
+      case "price-ascending":
+        filteredStoreItems.sort((a, b) => a.price - b.price);
+        break;
+      case "price-descending":
+        filteredStoreItems.sort((a, b) => b.price - a.price);
+    }
+  }
 };
 
-filterStoreItems();
+const updateItemCards = () => {
+  // only apply filters if we are on the store page
+  if (storeItemGrid) {
+    filterStoreItems();
+  }
+  renderCards(filteredStoreItems);
+};
 
-// Check if we are on the store page or the checkout page and render the corresponding array
+// Check if we are on the store page or the checkout page, apply filters, and render cards
 
+if (storeItemGrid || checkoutItemList) {
+  updateItemCards();
+}
+
+// Update the page when the sidebar settings change
 if (storeItemGrid) {
-  console.log("rendering store items");
-  itemsToRender = storeItems;
-  renderCards();
-} else if (checkoutItemList) {
-  itemsToRender = shoppingCart;
-  console.log("rendering shopping cart");
-  renderCards();
+  sidebarSearchButton.addEventListener("click", updateItemCards);
+  sidebarSearchInput.addEventListener("keyup", updateItemCards);
+  sidebarFilterSelect.addEventListener("change", updateItemCards);
+  sidebarSortSelect.addEventListener("change", updateItemCards);
 }
 
 // TODO

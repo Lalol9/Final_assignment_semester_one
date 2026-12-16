@@ -47,6 +47,7 @@
             class="sidebar__search-input"
             type="text"
             placeholder="Enter search term"
+            maxlength="20"
           />
           <!--  ----------------------------------------- Maybe remove this button? :P -->
           <button class="sidebar__search-button">Search</button>
@@ -59,9 +60,13 @@
             name="sidebar__filter-select"
             id=""
           >
-            <option selected disabled value="null">Pick an option</option>
-            <option value="one">Option One</option>
-            <option value="two">Option Two</option>
+            <option selected value="null">No filter</option>
+            <option disabled value="null">By type:</option>
+            <option value="nut">Nut</option>
+            <option value="bolt">Bolt</option>
+            <option disabled value="null">By material:</option>
+            <option value="stainless">Stainless</option>
+            <option value="galvanized">Galvanized</option>
           </select>
           <!-- <p>Placeholder I dunno what to put here yet xp</p> -->
           <!-- Add a slider so you can filter by a max and min price?
@@ -75,7 +80,7 @@
             name="sort__select"
             id="sort__select"
           >
-            <option selected disabled value="null">Pick an option</option>
+            <option selected value="null">No sorting</option>
             <option value="price-ascending">Price: Low to high</option>
             <option value="price-descending">Price: High to low</option>
           </select>

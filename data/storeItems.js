@@ -5,6 +5,8 @@ const storeItems = [
     price: 1.75,
     imageLocation: "./assets/images/m6x70stainlessBolt.png",
     description: "M6x70mm bolt made out of stainless steel.",
+    type: "bolt",
+    material: "stainless",
   },
   {
     id: 2,
@@ -12,6 +14,8 @@ const storeItems = [
     price: 1,
     imageLocation: "./assets/images/m8galvanizedLockingNut.png",
     description: "M8 locking nut with galvanized finish.",
+    type: "nut",
+    material: "galvanized",
   },
   {
     id: 3,
@@ -19,6 +23,8 @@ const storeItems = [
     price: 1,
     imageLocation: "./assets/images/m8galvanizedNut.png",
     description: "Standard M8 nut with galvanized finish.",
+    type: "nut",
+    material: "galvanized",
   },
   {
     id: 4,
@@ -26,6 +32,8 @@ const storeItems = [
     price: 1,
     imageLocation: "./assets/images/m8galvanizedNylocNut.png",
     description: "M8 nut with plastic locking ring and galvanized finish.",
+    type: "nut",
+    material: "galvanized",
   },
   {
     id: 5,
@@ -33,6 +41,8 @@ const storeItems = [
     price: 1.5,
     imageLocation: "./assets/images/m8x25galvanizedBolt.png",
     description: "M8X25 Bolt with galvanized finish.",
+    type: "bolt",
+    material: "galvanized",
   },
   {
     id: 6,
@@ -40,6 +50,8 @@ const storeItems = [
     price: 0.5,
     imageLocation: "./assets/images/m6galvanizedNut.png",
     description: "M6 nut with galvanized finish.",
+    type: "nut",
+    material: "galvanized",
   },
   {
     id: 7,
@@ -47,6 +59,8 @@ const storeItems = [
     price: 1.75,
     imageLocation: "./assets/images/m6x60stainlessBolt.png",
     description: "M6X60 bolt made out of stainless steel.",
+    type: "bolt",
+    material: "stainless",
   },
   {
     id: 8,
@@ -54,6 +68,8 @@ const storeItems = [
     price: 2,
     imageLocation: "./assets/images/m8x25stainlessBolt.png",
     description: "M8X25 bolt made out of stainless steel.",
+    type: "bolt",
+    material: "stainless",
   },
   {
     id: 9,
@@ -61,6 +77,8 @@ const storeItems = [
     price: 1.5,
     imageLocation: "./assets/images/m8x80galvanizedBolt.png",
     description: "M8X80 bolt with galvanized finish.",
+    type: "bolt",
+    material: "galvanized",
   },
   {
     id: 10,
@@ -68,5 +86,7 @@ const storeItems = [
     price: 2,
     imageLocation: "./assets/images/m10galvanizedNylocNut.png",
     description: "M10 nut with plastic locking ring and galvanized finish.",
+    type: "nut",
+    material: "galvanized",
   },
 ];
