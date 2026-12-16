@@ -15,6 +15,7 @@ const sidebarSearchInput = document.querySelector(".sidebar__search-input");
 const sidebarSearchButton = document.querySelector(".sidebar__search-button");
 const sidebarFilterSelect = document.querySelector(".sidebar__filter-select");
 const sidebarSortSelect = document.querySelector(".sidebar__sort-select");
+const messageBox = document.querySelector(".main__message-box");
 
 // Opening and closing accordion elements
 
@@ -42,6 +43,23 @@ const renderCartItemCounter = () => {
 if (shoppingCart.length > 0) {
   renderCartItemCounter();
 }
+
+let lastTimeoutId;
+const displayMessageBox = (messageText) => {
+  // Clear last timer
+  clearTimeout(lastTimeoutId);
+  // Set messagebox text
+  messageBox.textContent = messageText;
+  // remove inactive tag from messagebox
+  messageBox.classList.remove("message-box--inactive");
+  // Function that hides the message box again after 3 seconds
+  const hideMessageBox = () => {
+    messageBox.classList.add("message-box--inactive");
+  };
+  const timeout = setTimeout(hideMessageBox, 3000);
+  // Save timer id so it can be used to reset the timeout
+  lastTimeoutId = timeout;
+};
 
 // Function for rendering item cards on the store page and checkout page
 const renderCards = (itemsToRender) => {
@@ -99,9 +117,15 @@ const renderCards = (itemsToRender) => {
         if (inCart === false) {
           shoppingCart.push(currentObject);
           console.log(shoppingCart);
+          // Display "added to cart" message in message box
+          const addToCartMessage = `${item.name} added to cart!`;
+          displayMessageBox(addToCartMessage);
         } else {
           console.log("Item already in cart");
           console.log(shoppingCart);
+          // Display "already in cart" message in message box
+          const alreadyInCartMessage = `${item.name} is already in cart!`;
+          displayMessageBox(alreadyInCartMessage);
         }
         // render new number to display on the header cart button
         renderCartItemCounter();
@@ -109,6 +133,14 @@ const renderCards = (itemsToRender) => {
         localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
       });
     });
+    // Display message on store page if no items match the search/filter settings
+    console.log("Items to render ", itemsToRender);
+    if (itemsToRender.length <= 0) {
+      const storeSearchNoMatchMessage = document.createElement("div");
+      storeSearchNoMatchMessage.classList.add("card");
+      storeSearchNoMatchMessage.textContent = "No items match the search.";
+      storeItemGrid.append(storeSearchNoMatchMessage);
+    }
     // Rendering cards on the checkout page if it is the current page.
   } else if (checkoutItemList) {
     // Removing cards currently displayed before rendering new cards
@@ -151,6 +183,9 @@ const renderCards = (itemsToRender) => {
         const indexOfObjectToRemove = shoppingCart.indexOf(item);
         // Removing the item from the shopping cart
         shoppingCart.splice(indexOfObjectToRemove, 1);
+        // Display "removed from cart" message in message box
+        const removedFromCartMessage = `${item.name} removed from cart!`;
+        displayMessageBox(removedFromCartMessage);
         // Update the number on the header cart button
         renderCartItemCounter();
         // Save shoppingCart array locally
@@ -243,8 +278,6 @@ if (storeItemGrid) {
 }
 
 // TODO
-
-// Set max letter limit on sidebar search
 
 // Rename card__content class to card__text or card__text_content
 
