@@ -20,7 +20,8 @@ main {
 
 .main-content {
   background-color: var(--color-background-quaternary);
-  padding: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-2xl)
+    var(--spacing-md);
   border-radius: var(--radius-sm);
 }
 
