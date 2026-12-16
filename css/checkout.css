@@ -103,6 +103,10 @@ main {
   padding: var(--spacing-2xs);
 }
 
+.sidebar__terms {
+  text-align: center;
+}
+
 .sidebar__terms-checkbox {
   margin-bottom: var(--spacing-xs);
 }
@@ -112,4 +116,5 @@ main {
 }
 
 .sidebar__submit-button {
+  padding: var(--spacing-sm);
 }

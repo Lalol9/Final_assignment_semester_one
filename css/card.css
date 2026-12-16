@@ -20,7 +20,13 @@
   padding-top: var(--spacing-sm);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--spacing-xs);
+}
+
+.card__description {
+  min-height: 42px;
+  flex-grow: 1;
 }
 
 .card__price-and-button-container {
