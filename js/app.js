@@ -11,6 +11,9 @@ const cartItemCounter = document.querySelector(".cart__item-counter");
 const checkoutItemList = document.querySelector(
   ".main-checkout-page__checkout_list",
 );
+const sidebarSearchInput = document.querySelector(".sidebar__search-input");
+const sidebarFilterSelect = document.querySelector(".sidebar__filter-select");
+const sidebarSortSelect = document.querySelector(".sidebar__sort-select");
 
 // Opening and closing accordion elements
 
@@ -158,6 +161,37 @@ const renderCards = () => {
   }
 };
 
+// Search, filter, sort
+const filterStoreItems = () => {
+  // Added query selectors for sidebar options.
+  // Making a copy of the storeItems array.
+  let filteredStoreItems = [...storeItems];
+  // Search
+  // storing the formatted text from the sidebar search in a variable
+  let searchTerm = sidebarSearchInput.value.trim();
+  searchTerm = searchTerm.toLowerCase();
+  // Checking if search input empty
+  if (searchTerm !== "") {
+    filteredStoreItems = filteredStoreItems.filter(
+      (item) =>
+        // console.log("searching for ", searchTerm);
+        // console.log(
+        //   "Does the item name contain the search term? ",
+        //   item.name.toLowerCase().includes(searchTerm),
+        // );
+        // console.log(
+        //   "Does the item description containg the search term?",
+        //   item.description.toLowerCase().includes(searchTerm),
+        // );
+        item.name.toLowerCase().includes(searchTerm) === true ||
+        item.description.toLowerCase().includes(searchTerm) === true,
+    );
+  }
+  console.log("filtered store items: ", filteredStoreItems);
+};
+
+filterStoreItems();
+
 // Check if we are on the store page or the checkout page and render the corresponding array
 
 if (storeItemGrid) {
@@ -171,6 +205,8 @@ if (storeItemGrid) {
 }
 
 // TODO
+
+// Set max letter limit on sidebar search
 
 // Rename card__content class to card__text or card__text_content
 
