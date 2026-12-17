@@ -80,7 +80,7 @@ const renderCards = (itemsToRender) => {
       // Adding content
 
       itemImage.setAttribute("src", item.imageLocation);
-      itemImage.setAttribute("alt", "Image of store product");
+      itemImage.setAttribute("alt", `Image of ${item.name}`);
       itemTitle.textContent = item.name;
       itemDescription.textContent = item.description;
       itemPrice.textContent = `${item.price}$`;
@@ -114,34 +114,22 @@ const renderCards = (itemsToRender) => {
         // Checking if the current object is already in the cart
         let inCart = shoppingCart.includes(currentObject);
         // Adding currentObject to cart if it isn't already in the shopping cart
-        if (inCart === false) {
-          shoppingCart.push(currentObject);
-          console.log(shoppingCart);
-          // Display "added to cart" message in message box
-          const addToCartMessage = `${item.name} added to cart!`;
-          displayMessageBox(addToCartMessage);
-        } else {
-          console.log("Item already in cart");
-          console.log(shoppingCart);
-          // Display "already in cart" message in message box
-          const alreadyInCartMessage = `${item.name} is already in cart!`;
-          displayMessageBox(alreadyInCartMessage);
-        }
+        shoppingCart.push(currentObject);
+        // Display "added to cart" message in message box
+        const addToCartMessage = `${item.name} added to cart!`;
+        displayMessageBox(addToCartMessage);
         // render new number to display on the header cart button
         renderCartItemCounter();
         // Save shoppingCart array locally
         localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
       });
     });
+
     // Display message on store page if no items match the search/filter settings
     if (itemsToRender.length <= 0) {
-      // creating a div to contain the message
       const storeSearchNoMatchMessage = document.createElement("div");
-      // adding class
       storeSearchNoMatchMessage.classList.add("card");
-      // Adding the message text
       storeSearchNoMatchMessage.textContent = "No items match the search.";
-      // Appending the message div
       storeItemGrid.append(storeSearchNoMatchMessage);
     }
     // Rendering cards on the checkout page if it is the current page.
@@ -259,6 +247,7 @@ const filterStoreItems = () => {
   }
 };
 
+// function for updating cards on store page.
 const updateItemCards = () => {
   // only apply filters if we are on the store page
   if (storeItemGrid) {
@@ -268,7 +257,6 @@ const updateItemCards = () => {
 };
 
 // Check if we are on the store page or the checkout page, apply filters, and render cards
-
 if (storeItemGrid || checkoutItemList) {
   updateItemCards();
 }
@@ -279,10 +267,3 @@ if (storeItemGrid) {
   sidebarFilterSelect.addEventListener("change", updateItemCards);
   sidebarSortSelect.addEventListener("change", updateItemCards);
 }
-
-// TODO
-
-// Rename card__content class to card__text or card__text_content
-
-// There should be a way to add several instances of the same object in the shopping cart array.
-// Think about how to achieve this!!

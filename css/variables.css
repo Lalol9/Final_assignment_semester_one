@@ -1,6 +1,6 @@
 :root {
   /* -------------------- Colors */
-  --color-background-primary: #006e90;
+  --color-background-primary: #005e7a;
   --color-background-secondary: #f18f01;
   --color-background-tertiary: #adcad6;
   --color-background-quaternary: #41bbd9;
@@ -11,7 +11,7 @@
   --color-button-red-pressed: #ffbfb4;
 
   --color-text-primary: black;
-  --color-text-secondary: azure;
+  --color-text-secondary: #f0ffff;
 
   /* -------------------- Spacing */
   --spacing-2xs: 0.25rem;
