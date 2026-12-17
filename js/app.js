@@ -223,7 +223,6 @@ const filterStoreItems = () => {
     filteredStoreItems = filteredStoreItems.filter((item) =>
       item.material.includes(sidebarFilterSelect.value),
     );
-    console.log("Sorting by material");
   } else if (
     sidebarFilterSelect.value === "nut" ||
     sidebarFilterSelect.value === "bolt"
@@ -231,12 +230,10 @@ const filterStoreItems = () => {
     filteredStoreItems = filteredStoreItems.filter((item) =>
       item.type.includes(sidebarFilterSelect.value),
     );
-    console.log("filtering based on type");
   }
 
   // Sort
   if (sidebarSortSelect.value !== "null") {
-    console.log("bah");
     switch (sidebarSortSelect.value) {
       case "price-ascending":
         filteredStoreItems.sort((a, b) => a.price - b.price);
