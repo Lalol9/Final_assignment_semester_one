@@ -10,7 +10,6 @@
 }
 
 .card__image {
-  background-color: var(--color-background-secondary);
   height: 200px;
   width: 250px;
   border-radius: var(--radius-xs);
