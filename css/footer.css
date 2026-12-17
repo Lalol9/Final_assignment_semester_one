@@ -11,3 +11,12 @@ footer {
   text-align: center;
   padding: var(--spacing-lg);
 }
+
+@media screen and (max-width: 600px) {
+  footer {
+    padding: var(--spacing-xs);
+  }
+  .footer__text {
+    padding: var(--spacing-xs);
+  }
+}

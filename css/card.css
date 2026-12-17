@@ -22,6 +22,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--spacing-xs);
+  flex-grow: 1;
 }
 
 .card__description {
@@ -45,4 +46,42 @@
 .card__button {
   font-size: var(--font-size-xl);
   padding: var(--spacing-xs) var(--spacing-md);
+}
+
+@media screen and (max-width: 900px) {
+  .card {
+    width: 200px;
+  }
+
+  .card__image {
+    width: 170px;
+    height: auto;
+  }
+  .card__price {
+    font-size: var(--font-size-md);
+  }
+
+  .card__button {
+    font-size: var(--font-size-md);
+    padding: var(--spacing-xs);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .card {
+    width: 300px;
+  }
+
+  .card__image {
+    width: 250px;
+    height: auto;
+  }
+  .card__price {
+    font-size: var(--font-size-md);
+  }
+
+  .card__button {
+    font-size: var(--font-size-md);
+    padding: var(--spacing-xs);
+  }
 }

@@ -134,11 +134,14 @@ const renderCards = (itemsToRender) => {
       });
     });
     // Display message on store page if no items match the search/filter settings
-    console.log("Items to render ", itemsToRender);
     if (itemsToRender.length <= 0) {
+      // creating a div to contain the message
       const storeSearchNoMatchMessage = document.createElement("div");
+      // adding class
       storeSearchNoMatchMessage.classList.add("card");
+      // Adding the message text
       storeSearchNoMatchMessage.textContent = "No items match the search.";
+      // Appending the message div
       storeItemGrid.append(storeSearchNoMatchMessage);
     }
     // Rendering cards on the checkout page if it is the current page.

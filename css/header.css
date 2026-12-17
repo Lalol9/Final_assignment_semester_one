@@ -88,3 +88,39 @@ h1 {
   height: fit-content;
   transition-duration: 0.2s;
 }
+
+@media screen and (max-width: 900px) {
+  .nav {
+    gap: var(--spacing-sm);
+  }
+  .nav__link {
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-2xs);
+  }
+  .nav {
+    gap: var(--spacing-2xs);
+  }
+  .nav__link {
+    height: 42px;
+  }
+  .cart {
+    height: 43px;
+    width: 43px;
+  }
+  .cart__icon {
+    height: 43px;
+    width: 43px;
+  }
+}
